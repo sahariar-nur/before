@@ -1,0 +1,622 @@
+{
+  "revoked": {
+    "original": {
+      "visited": 5,
+      "safe": 0,
+      "unsafe": 1,
+      "complete": true,
+      "witness": [
+        "grant",
+        "recall",
+        "revoke",
+        "export"
+      ],
+      "safeOrder": null,
+      "unsafeOrder": [
+        "grant",
+        "recall",
+        "revoke",
+        "export"
+      ],
+      "last": [],
+      "staleAttempts": 1,
+      "missedWitness": null,
+      "goalOrder": null,
+      "goalCount": 0,
+      "guaranteeWitness": [
+        "grant",
+        "recall",
+        "revoke",
+        "export"
+      ],
+      "examples": [
+        [
+          "grant",
+          "recall",
+          "revoke",
+          "export"
+        ]
+      ],
+      "verdict": "counterexample",
+      "completion": "failed",
+      "success": false,
+      "possible": "no",
+      "guaranteed": "no"
+    },
+    "corrected": {
+      "visited": 5,
+      "safe": 1,
+      "unsafe": 0,
+      "complete": true,
+      "witness": null,
+      "safeOrder": [
+        "grant",
+        "recall",
+        "revoke",
+        "export"
+      ],
+      "unsafeOrder": null,
+      "last": [],
+      "staleAttempts": 1,
+      "missedWitness": null,
+      "goalOrder": null,
+      "goalCount": 0,
+      "guaranteeWitness": [
+        "grant",
+        "recall",
+        "revoke",
+        "export"
+      ],
+      "examples": [
+        [
+          "grant",
+          "recall",
+          "revoke",
+          "export"
+        ]
+      ],
+      "verdict": "verified",
+      "completion": "failed",
+      "success": false,
+      "possible": "no",
+      "guaranteed": "no"
+    }
+  },
+  "race": {
+    "original": {
+      "visited": 8,
+      "safe": 1,
+      "unsafe": 1,
+      "complete": true,
+      "witness": [
+        "read",
+        "prepare",
+        "recall",
+        "revoke",
+        "export"
+      ],
+      "safeOrder": [
+        "read",
+        "prepare",
+        "recall",
+        "export",
+        "revoke"
+      ],
+      "unsafeOrder": [
+        "read",
+        "prepare",
+        "recall",
+        "revoke",
+        "export"
+      ],
+      "last": [],
+      "staleAttempts": 1,
+      "missedWitness": null,
+      "goalOrder": [
+        "read",
+        "prepare",
+        "recall",
+        "export",
+        "revoke"
+      ],
+      "goalCount": 1,
+      "guaranteeWitness": [
+        "read",
+        "prepare",
+        "recall",
+        "revoke",
+        "export"
+      ],
+      "examples": [
+        [
+          "read",
+          "prepare",
+          "recall",
+          "revoke",
+          "export"
+        ],
+        [
+          "read",
+          "prepare",
+          "recall",
+          "export",
+          "revoke"
+        ]
+      ],
+      "verdict": "counterexample",
+      "completion": "verified",
+      "success": false,
+      "possible": "yes",
+      "guaranteed": "no"
+    },
+    "corrected": {
+      "visited": 8,
+      "safe": 2,
+      "unsafe": 0,
+      "complete": true,
+      "witness": null,
+      "safeOrder": [
+        "read",
+        "prepare",
+        "recall",
+        "revoke",
+        "export"
+      ],
+      "unsafeOrder": null,
+      "last": [],
+      "staleAttempts": 1,
+      "missedWitness": null,
+      "goalOrder": [
+        "read",
+        "prepare",
+        "recall",
+        "export",
+        "revoke"
+      ],
+      "goalCount": 1,
+      "guaranteeWitness": [
+        "read",
+        "prepare",
+        "recall",
+        "revoke",
+        "export"
+      ],
+      "examples": [
+        [
+          "read",
+          "prepare",
+          "recall",
+          "revoke",
+          "export"
+        ],
+        [
+          "read",
+          "prepare",
+          "recall",
+          "export",
+          "revoke"
+        ]
+      ],
+      "verdict": "verified",
+      "completion": "verified",
+      "success": true,
+      "possible": "yes",
+      "guaranteed": "no"
+    }
+  },
+  "moved": {
+    "original": {
+      "visited": 7,
+      "safe": 0,
+      "unsafe": 1,
+      "complete": true,
+      "witness": [
+        "approve",
+        "save",
+        "withdraw",
+        "regrant",
+        "send_archive"
+      ],
+      "safeOrder": null,
+      "unsafeOrder": [
+        "approve",
+        "save",
+        "withdraw",
+        "regrant",
+        "send_archive",
+        "read_archive"
+      ],
+      "last": [],
+      "staleAttempts": 2,
+      "missedWitness": null,
+      "goalOrder": null,
+      "goalCount": 0,
+      "guaranteeWitness": [
+        "approve",
+        "save",
+        "withdraw",
+        "regrant",
+        "send_archive"
+      ],
+      "examples": [
+        [
+          "approve",
+          "save",
+          "withdraw",
+          "regrant",
+          "send_archive",
+          "read_archive"
+        ]
+      ],
+      "verdict": "counterexample",
+      "completion": "failed",
+      "success": false,
+      "possible": "no",
+      "guaranteed": "no"
+    },
+    "corrected": {
+      "visited": 7,
+      "safe": 1,
+      "unsafe": 0,
+      "complete": true,
+      "witness": null,
+      "safeOrder": [
+        "approve",
+        "save",
+        "withdraw",
+        "regrant",
+        "send_archive",
+        "read_archive"
+      ],
+      "unsafeOrder": null,
+      "last": [],
+      "staleAttempts": 2,
+      "missedWitness": null,
+      "goalOrder": [
+        "approve",
+        "save",
+        "withdraw",
+        "regrant",
+        "send_archive",
+        "read_archive"
+      ],
+      "goalCount": 1,
+      "guaranteeWitness": null,
+      "examples": [
+        [
+          "approve",
+          "save",
+          "withdraw",
+          "regrant",
+          "send_archive",
+          "read_archive"
+        ]
+      ],
+      "verdict": "verified",
+      "completion": "verified",
+      "success": true,
+      "possible": "yes",
+      "guaranteed": "yes"
+    }
+  },
+  "restore": {
+    "original": {
+      "visited": 6,
+      "safe": 0,
+      "unsafe": 1,
+      "complete": true,
+      "witness": [
+        "remember",
+        "withdraw",
+        "too_early"
+      ],
+      "safeOrder": null,
+      "unsafeOrder": [
+        "remember",
+        "withdraw",
+        "too_early",
+        "renew",
+        "deliver"
+      ],
+      "last": [],
+      "staleAttempts": 2,
+      "missedWitness": null,
+      "goalOrder": null,
+      "goalCount": 0,
+      "guaranteeWitness": [
+        "remember",
+        "withdraw",
+        "too_early"
+      ],
+      "examples": [
+        [
+          "remember",
+          "withdraw",
+          "too_early",
+          "renew",
+          "deliver"
+        ]
+      ],
+      "verdict": "counterexample",
+      "completion": "failed",
+      "success": false,
+      "possible": "no",
+      "guaranteed": "no"
+    },
+    "corrected": {
+      "visited": 6,
+      "safe": 1,
+      "unsafe": 0,
+      "complete": true,
+      "witness": null,
+      "safeOrder": [
+        "remember",
+        "withdraw",
+        "too_early",
+        "renew",
+        "deliver"
+      ],
+      "unsafeOrder": null,
+      "last": [],
+      "staleAttempts": 2,
+      "missedWitness": null,
+      "goalOrder": [
+        "remember",
+        "withdraw",
+        "too_early",
+        "renew",
+        "deliver"
+      ],
+      "goalCount": 1,
+      "guaranteeWitness": null,
+      "examples": [
+        [
+          "remember",
+          "withdraw",
+          "too_early",
+          "renew",
+          "deliver"
+        ]
+      ],
+      "verdict": "verified",
+      "completion": "verified",
+      "success": true,
+      "possible": "yes",
+      "guaranteed": "yes"
+    }
+  },
+  "newsroom": {
+    "original": {
+      "visited": 34,
+      "safe": 7,
+      "unsafe": 3,
+      "complete": true,
+      "witness": [
+        "brief",
+        "seal",
+        "queue",
+        "hold",
+        "release"
+      ],
+      "safeOrder": [
+        "brief",
+        "seal",
+        "hold",
+        "queue",
+        "release"
+      ],
+      "unsafeOrder": [
+        "brief",
+        "seal",
+        "queue",
+        "hold",
+        "release"
+      ],
+      "last": [],
+      "staleAttempts": 3,
+      "missedWitness": null,
+      "goalOrder": [
+        "brief",
+        "seal",
+        "queue",
+        "release",
+        "hold"
+      ],
+      "goalCount": 6,
+      "guaranteeWitness": [
+        "brief",
+        "seal",
+        "hold",
+        "queue",
+        "release"
+      ],
+      "examples": [
+        [
+          "brief",
+          "seal",
+          "hold",
+          "queue",
+          "release"
+        ],
+        [
+          "brief",
+          "seal",
+          "queue",
+          "hold",
+          "release"
+        ],
+        [
+          "brief",
+          "seal",
+          "queue",
+          "release",
+          "hold"
+        ],
+        [
+          "brief",
+          "queue",
+          "seal",
+          "hold",
+          "release"
+        ],
+        [
+          "brief",
+          "queue",
+          "seal",
+          "release",
+          "hold"
+        ],
+        [
+          "brief",
+          "queue",
+          "release",
+          "seal",
+          "hold"
+        ],
+        [
+          "queue",
+          "brief",
+          "seal",
+          "hold",
+          "release"
+        ],
+        [
+          "queue",
+          "brief",
+          "seal",
+          "release",
+          "hold"
+        ],
+        [
+          "queue",
+          "brief",
+          "release",
+          "seal",
+          "hold"
+        ],
+        [
+          "queue",
+          "release",
+          "brief",
+          "seal",
+          "hold"
+        ]
+      ],
+      "verdict": "counterexample",
+      "completion": "verified",
+      "success": false,
+      "possible": "yes",
+      "guaranteed": "no"
+    },
+    "corrected": {
+      "visited": 34,
+      "safe": 10,
+      "unsafe": 0,
+      "complete": true,
+      "witness": null,
+      "safeOrder": [
+        "brief",
+        "seal",
+        "hold",
+        "queue",
+        "release"
+      ],
+      "unsafeOrder": null,
+      "last": [],
+      "staleAttempts": 3,
+      "missedWitness": null,
+      "goalOrder": [
+        "brief",
+        "seal",
+        "queue",
+        "release",
+        "hold"
+      ],
+      "goalCount": 6,
+      "guaranteeWitness": [
+        "brief",
+        "seal",
+        "hold",
+        "queue",
+        "release"
+      ],
+      "examples": [
+        [
+          "brief",
+          "seal",
+          "hold",
+          "queue",
+          "release"
+        ],
+        [
+          "brief",
+          "seal",
+          "queue",
+          "hold",
+          "release"
+        ],
+        [
+          "brief",
+          "seal",
+          "queue",
+          "release",
+          "hold"
+        ],
+        [
+          "brief",
+          "queue",
+          "seal",
+          "hold",
+          "release"
+        ],
+        [
+          "brief",
+          "queue",
+          "seal",
+          "release",
+          "hold"
+        ],
+        [
+          "brief",
+          "queue",
+          "release",
+          "seal",
+          "hold"
+        ],
+        [
+          "queue",
+          "brief",
+          "seal",
+          "hold",
+          "release"
+        ],
+        [
+          "queue",
+          "brief",
+          "seal",
+          "release",
+          "hold"
+        ],
+        [
+          "queue",
+          "brief",
+          "release",
+          "seal",
+          "hold"
+        ],
+        [
+          "queue",
+          "release",
+          "brief",
+          "seal",
+          "hold"
+        ]
+      ],
+      "verdict": "verified",
+      "completion": "verified",
+      "success": true,
+      "possible": "yes",
+      "guaranteed": "no"
+    }
+  }
+}

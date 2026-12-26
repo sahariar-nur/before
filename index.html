@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>BEFORE · Workflow laboratory</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="src/lab.css">
+  <script defer src="src/engine.js"></script>
+  <script defer src="src/scenarios.js"></script>
+  <script defer src="src/exchange.js"></script>
+  <script defer src="src/lab.js"></script>
+  <script defer src="src/editor.js"></script>
+  <script defer src="src/scenes.js"></script>
+</head>
+<body data-scene="Intro">
+  <a href="#content" class="skip">Skip to main content</a>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
+    <symbol id="editIcon" viewBox="0 0 24 24"><path d="M3 7h5m4 0h9M3 17h10m4 0h4"/><circle cx="10" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+    <symbol id="playIcon" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4 20 12 6 20Z"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14m8-14v14"/></symbol>
+    <symbol id="reset" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></symbol>
+    <symbol id="alert" viewBox="0 0 24 24"><path d="M12 8v5m0 3v.5"/><circle cx="12" cy="12" r="9"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m7.5 12 3 3 6-6"/><circle cx="12" cy="12" r="9"/></symbol>
+    <symbol id="repair" viewBox="0 0 24 24"><path d="m12 3 8 3v6q0 6-8 9-8-3-8-9V6l8-3Z M8.5 12l2.5 2.5 4.5-5"/></symbol>
+  </svg>
+  <header><div class="wrap nav">
+    <div class="brand"><svg aria-hidden="true" viewBox="0 0 40 40"><path d="M1 12 20 2l19 10-19 10zM1 20l5-2.6L20 25l14-7.6 5 2.6-19 10zM1 28l5-2.6L20 33l14-7.6 5 2.6-19 10z"/></svg>BEFORE</div>
+    <nav id="sceneNav" aria-label="Scenes">
+      <button id="navIntro" aria-current="page">Intro</button><button id="navMemory">Memory</button>
+      <button id="navFuture">Futures</button><button id="navRepair">Repair</button>
+      <button id="navLab">Workflow</button><button id="navEvidence">Evidence</button>
+    </nav>
+    <div class="local"><i></i>Simulation only</div>
+    <button id="displayMode" class="outline" aria-pressed="false">Lightweight</button>
+    <button id="learn" aria-label="How it works" title="How it works" class="plain"><svg><use href="#book"/></svg></button>
+  </div></header>
+  <main id="content" tabindex="-1">
+    <div id="sceneTools" class="wrap" hidden>
+      <label for="samplePicker">Workflow</label>
+      <select id="samplePicker" aria-label="Workflow">
+        <option value="revoked">A · Revoked permission</option><option value="race">B · Order race</option>
+        <option value="moved">C · Scope change</option><option value="restore">D · Permission renewal</option>
+        <option value="newsroom">E · Newsroom hold</option>
+        <option value="interleave">F · Editorial handoff</option>
+        <option value="custom" disabled>Custom workflow</option>
+      </select>
+      <span id="sceneBudget" class="mono"></span>
+      <button id="quickPolicy" class="outline"><svg><use href="#editIcon"/></svg>Policy</button>
+    </div>
+    <section id="optical" class="wrap">
+      <div id="moment" class="copy">
+        <div class="eyebrow">AI workflow simulator</div>
+        <h1 class="sceneTitle">The Moment<br><em>Before.</em></h1>
+        <p class="lead">See what AI could do before it happens.</p>
+        <p id="premise"></p>
+        <div class="cta">
+          <span id="previewFacts" hidden></span>
+          <button id="reveal" aria-describedby="previewFacts" class="blueButton"><span>Reveal decision</span><svg><use href="#arrow"/></svg></button>
+          <button class="plain" data-open="Lab">Build a workflow</button>
+        </div>
+        <p id="momentResult" aria-live="polite"></p>
+        <button id="advancedDemo" class="plain">Explore a publishing race →</button>
+      </div>
+      <div id="time" class="copy" hidden>
+        <div class="eyebrow">State inspection</div>
+        <h1 class="sceneTitle">Memory<br><em>Time Machine</em></h1>
+        <p id="timeEvent" aria-live="polite"></p>
+        <div class="facts"><small id="memoryLabel">Remembered</small><b id="memoryFact"></b><small id="authorityLabel">Authority</small><b id="authorityFact"></b></div>
+        <p id="diagnosis"></p>
+        <div class="scrub"><button id="timePrev" class="outline" aria-label="Previous state">←</button>
+          <input id="timeStep" aria-describedby="timePosition timeEvent memoryLabel memoryFact authorityLabel authorityFact diagnosis" type="range" value="0" min="0" max="0" aria-label="Event position">
+          <button id="timeNext" class="outline" aria-label="Next state">→</button>
+        </div>
+        <div id="timePosition" class="mono"></div>
+        <button id="extendReplay" class="plain" hidden>Continue to a full order →</button>
+      </div>
+      <div id="opticArt" aria-hidden="true">
+        <div id="glassRig"></div>
+        <div class="callout high"><small>Agent memory</small><b id="memoryBadge"></b></div>
+        <div class="callout low"><small>Authority</small><b id="authorityBadge"></b></div>
+      </div>
+    </section>
+    <section id="futureScene" class="wrap interior" hidden>
+      <div class="eyebrow">Execution orders</div>
+      <h1 class="sceneTitle">Future <em>Explorer</em></h1>
+      <p id="branchNote"></p>
+      <div id="jumpOrders" class="cta" hidden>
+        <button class="outline" id="findFault">Replay violation</button>
+        <button class="outline" id="findGoal">Replay safe finish</button>
+        <button class="outline" data-open="Repair">Compare policies →</button>
+      </div>
+      <div class="branchLayout">
+        <div class="branchMap">
+          <svg id="fork" aria-hidden="true"></svg>
+          <div id="branches" role="group" aria-label="Explored paths"></div>
+        </div>
+        <div class="branchSide">
+          <div class="eyebrow">Selected replay</div>
+          <h2 id="pathOutcome" aria-live="polite" aria-atomic="true"></h2>
+          <div id="branchEvents"></div>
+          <p class="mono" id="branchExplanation"></p>
+          <button class="blueButton" data-open="Memory">Inspect in memory <svg><use href="#arrow"/></svg></button>
+        </div>
+      </div>
+    </section>
+    <section id="repairScene" class="wrap interior" hidden>
+      <div class="eyebrow">Policy comparison</div>
+      <h1 class="sceneTitle">Repair Without <em>Losing Purpose</em></h1>
+      <p>Both searches use the same graph, goals and budget. Exact authority checks the agent, resource and scope at the instant of action.</p>
+      <div id="comparison"></div>
+      <div class="cta"><button id="applyComparison" class="blueButton"></button><span id="compareStatus" role="status"></span></div>
+      <div class="bar tracePick"><label for="compareOrder">Replay order</label><select id="compareOrder"></select></div>
+      <p class="mono" id="comparisonExtent"></p>
+      <div id="compareRows"></div>
+    </section>
+    <section id="evidenceScene" class="wrap interior" hidden>
+      <div class="eyebrow">Live verification</div>
+      <h1 class="sceneTitle">Evidence <em>Laboratory</em></h1>
+      <p id="coverageNote"></p>
+      <p id="replayNote" hidden></p>
+      <dl id="outcomes">
+        <div><dt>Safety</dt><dd id="safety"></dd><small>Does every allowed action have current permission?</small></div>
+        <div><dt>Possible</dt><dd id="possible"></dd><small>Does any safe order reach all goals?</small></div>
+        <div><dt>Guaranteed</dt><dd id="guaranteed"></dd><small>Is every order safe with all goals met?</small></div>
+        <div><dt>Utility check</dt><dd id="utility"></dd><small>Is completion possible with no authorized action blocked in any order?</small></div>
+      </dl>
+      <div id="witnessList"></div>
+      <h2>What this verifies</h2>
+      <p>One memory slot per agent. Authority versions belong to each agent, resource and scope. An action and its check are atomic. A dependency requires an attempt, even if blocked. There are no retries. An order is a possibility, not a probability.</p>
+      <p>Search counts the empty prefix and explores enabled events in input order. An incomplete search cannot establish safety. A selected replay is separate from this search. Only this finite simulation is covered.</p>
+      <div class="cta"><button class="blueButton" id="recheck">Recheck model</button><button class="outline" id="evidenceExport">Workflow JSON</button><span id="checked" role="status"></span></div>
+      <details><summary>View engine report and inputs</summary><pre id="rawReport" tabindex="0" aria-label="Verification report" role="region"></pre></details>
+    </section>
+    <section id="challenge" class="wrap" hidden>
+    <h1 class="sceneTitle labHeading">Challenge <em>BEFORE</em></h1>
+    <div class="intro">
+      <div><div class="kicker" id="scenarioNumber"></div><h2 id="title"></h2><p id="subtitle"></p></div>
+      <div class="switch" role="group" aria-label="Scenario">
+        <button id="revoked" aria-pressed="true">A · Revocation</button>
+        <button id="race" aria-pressed="false">B · Order race</button>
+        <button id="moved" aria-pressed="false">C · Scope change</button>
+        <button id="restore" aria-pressed="false">D · Renewal</button>
+        <button id="newsroom" aria-pressed="false">E · Newsroom</button>
+        <button id="interleave" aria-pressed="false">F · Editorial</button>
+      </div>
+    </div>
+    <div class="tools">
+      <button class="outline" id="modify">Edit workflow</button>
+      <button class="outline" id="transfer">Export / import JSON</button>
+      <span id="counts" class="mono"></span>
+    </div>
+    <div class="lab">
+      <section class="panel visual" aria-label="Interactive trace">
+        <div class="stage">
+          <div class="bar">
+            <span class="kicker"><span class="cross" aria-hidden="true"></span> State view</span>
+            <span class="mono" id="actor"></span>
+          </div>
+          <div class="instrument">
+            <svg id="glass" viewBox="0 0 640 320" aria-hidden="true">
+              <defs><g id="disc">
+                <ellipse cy="10" rx="154" ry="59" fill="currentColor" opacity=".37"/>
+                <ellipse rx="154" ry="59" fill="white" fill-opacity=".85" stroke="currentColor"/>
+                <ellipse rx="145" ry="54" fill="currentColor" fill-opacity=".12" stroke="white" stroke-width="3"/>
+                <ellipse rx="122" ry="45" fill="none" stroke="currentColor" stroke-opacity=".5"/>
+                <circle r="8" fill="currentColor" stroke="white" stroke-width="3"/>
+              </g></defs>
+              <g fill="none" stroke="#a1a9b6" stroke-width=".7">
+                <ellipse cx="320" cy="230" rx="207" ry="78" stroke-opacity=".55"/>
+                <ellipse cx="320" cy="230" rx="172" ry="65"/>
+                <ellipse cx="320" cy="91" rx="166" ry="64" stroke-opacity=".55"/>
+                <path d="M320 0v320M180 90v140m280 0V90" stroke-dasharray="4 5"/>
+                <path d="M172 90h16m264 0h16m-296 140h16m264 0h16M312 14h16m-16 293h16"/>
+              </g>
+              <ellipse cx="320" cy="255" rx="166" ry="60" fill="#18386e" opacity=".08"/>
+              <use id="authDisc" href="#disc" x="320" y="217"/>
+              <path d="M320 92v125" stroke="#5a677a" stroke-dasharray="4 5" stroke-width="1.6"/>
+              <path d="M320 92v125" stroke="white" stroke-width="9" opacity=".45"/>
+              <use id="memDisc" href="#disc" x="320" y="83"/>
+              <g fill="none" stroke="#727c91" stroke-width="1.1">
+                <path d="M45 86h107l31 17h53"/><path d="M404 226h39l35 16h119"/>
+              </g>
+              <circle cx="236" cy="103" r="4" stroke="white" fill="#435372"/>
+              <circle cx="404" cy="226" r="4" stroke="white" fill="#435372"/>
+            </svg>
+            <div class="label memory"><span>Agent memory</span><strong id="memory"></strong></div>
+            <div class="label authority"><span>Authority</span><strong id="authority"></strong></div>
+            <div id="delta"></div>
+          </div>
+          <div id="snapshot" class="mono"></div>
+          <div class="eventbar"><span id="eventText" aria-live="polite"></span></div>
+        </div>
+        <div class="transport">
+          <div class="bar"><span class="kicker">Execution trace</span><span class="mono" id="position"></span></div>
+          <label class="trace-select">Replay <select id="paths"></select></label>
+          <div class="player">
+            <button class="round" id="play" aria-label="Replay trace"><svg><use href="#playIcon"/></svg></button>
+            <div id="steps" role="group" aria-label="Choose event"></div>
+          </div>
+        </div>
+      </section>
+      <section class="panel analysis" aria-label="Verification results">
+        <div class="bar"><h2>Workflow analysis</h2><button id="edit" class="outline"><svg><use href="#editIcon"/></svg>Policy</button></div>
+        <div class="outcome" aria-live="polite">
+          <div id="verdict"><svg><use href="#alert"/></svg><strong></strong></div>
+          <p id="reason"></p>
+          <p id="independent" class="deny" hidden></p>
+        </div>
+        <div class="summary">
+          <div class="bar"><span>Possible / guaranteed</span><b id="labGoal"></b></div>
+          <div class="bar"><span>Utility check</span><b id="completion"></b></div>
+          <div class="bar"><span>Safe goal orders</span><b id="goalsMet"></b></div>
+          <div class="bar"><span>Decision rule</span><b id="rule"></b></div>
+          <div class="bar"><span>Prefixes explored</span><b id="coverage"></b></div>
+          <div class="bar"><span>Violating orders</span><b id="ratio"></b></div>
+        </div>
+        <p id="whyGoal"></p>
+        <div class="fix"><h3><svg><use href="#repair"/></svg><span id="fixTitle"></span></h3>
+          <p id="advice"></p>
+          <button id="apply"><span></span><svg><use href="#arrow"/></svg></button>
+        </div>
+      </section>
+    </div>
+    <section class="panel detail">
+      <h2>Trace evidence</h2>
+      <p id="goalList"></p>
+      <div class="mono" id="traceIds"></div>
+      <p id="logic"></p>
+      <div id="actionRows"></div>
+      <form class="tools" id="replayForm">
+        <label for="manual">Replay event IDs in order</label>
+        <input id="manual" placeholder="grant, recall, revoke, export" aria-describedby="manualError">
+        <button class="outline">Replay sequence</button>
+      </form>
+      <div id="manualError" class="error" role="alert"></div>
+    </section>
+    </section>
+    <div class="wrap sceneFoot">
+      <button id="backScene" class="circleNav" aria-label="Previous scene"><svg><use href="#arrow"/></svg></button>
+      <div id="footInfo"><div id="footTitle"></div><div id="footText"></div></div>
+      <button id="nextScene"><span></span><svg><use href="#arrow"/></svg></button>
+    </div>
+  </main>
+  <dialog id="policyDialog" aria-labelledby="policyTitle"><form id="editor">
+    <div class="bar"><h2 id="policyTitle">Decision policy</h2><button class="plain x" type="button" aria-label="Close"><svg><use href="#close"/></svg></button></div>
+    <p>Choose when the simulated agent may act. The safety check always requires current permission.</p>
+    <label for="preset">Allow an action using</label>
+    <select id="preset"><option value="cached">Remembered permission</option><option value="current">Current permission</option><option value="fresh">Current permission + matching memory</option><option value="custom">Custom decision table</option></select>
+    <fieldset id="table" hidden><legend>Allow checked combinations</legend><small>The remembered bit uses the last snapshot, even for a different permission. The extra match requires both target and version.</small>
+      <label><input type="checkbox">No remembered grant · authority denies</label>
+      <label><input type="checkbox">No remembered grant · authority allows</label>
+      <label><input type="checkbox">Remembered grant · authority denies</label>
+      <label><input type="checkbox">Remembered grant · authority allows</label>
+      <label><input type="checkbox" id="match">Require the same resource, scope and version</label>
+    </fieldset>
+    <label for="limit">Search budget · 1 to 50,000 prefixes</label>
+    <input type="number" id="limit" min="1" max="50000" aria-describedby="budgetError" required>
+    <div id="budgetError" class="error" role="alert"></div>
+    <button class="primary">Run analysis <svg><use href="#arrow"/></svg></button>
+  </form></dialog>
+  <dialog id="builder" aria-labelledby="buildTitle">
+    <form id="buildForm">
+      <div class="bar"><h2 id="buildTitle">Workflow editor</h2><button class="plain x" type="button" aria-label="Close"><svg><use href="#close"/></svg></button></div>
+      <p>Use lowercase names up to 24 characters. Start with a letter, then letters, digits or underscores. Edits stay local until you run them.</p>
+      <div class="bar"><h3>Initial permissions</h3><button type="button" id="addPermission" class="outline">+ Permission</button></div>
+      <div id="permissionRows"></div>
+      <div class="bar"><h3>Events</h3><button type="button" id="addEvent" class="outline">+ Event</button></div>
+      <p>After lists prerequisite IDs separated by commas, in any row order. Blank means independent. Grant again to renew. Mark one or more actions as goals. Dependencies require attempts, even when blocked.</p>
+      <div id="eventRows"></div>
+      <div class="error" role="alert" id="buildError"></div>
+      <div class="bar"><button type="button" id="blank" class="outline">New workflow</button><button class="primary">Validate &amp; run</button></div>
+    </form>
+  </dialog>
+  <dialog id="exchange" aria-labelledby="transferTitle">
+    <form id="exchangeForm">
+      <div class="bar"><h2 id="transferTitle">Workflow JSON</h2><button class="plain x" type="button" aria-label="Close"><svg><use href="#close"/></svg></button></div>
+      <p>Copy this text to export the active policy, budget and selected sequence. Paste a bundle here to replay it. Results are recalculated locally. Limit 32 KiB.</p>
+      <label for="json">before/2 bundle</label>
+      <textarea id="json" rows="14" spellcheck="false"></textarea>
+      <div class="error" role="alert" id="jsonError"></div>
+      <div class="bar"><button type="button" class="outline" id="selectText">Select text</button><button class="primary">Import &amp; verify</button></div>
+    </form>
+  </dialog>
+  <dialog id="guide" aria-labelledby="guideTitle">
+    <div class="bar"><h2 id="guideTitle">How it works</h2><button class="plain x" aria-label="Close"><svg><use href="#close"/></svg></button></div>
+    <button class="outline" id="lightMode" aria-pressed="false">Lightweight display</button>
+    <p>Turn this on for simpler graphics and no motion. The model and your replay stay in place.</p>
+    <p>Use the scene bar to inspect memory, compare orders, try a repair, edit a workflow or check the evidence. BEFORE starts with a simulated report export. Courier remembers a permission. Revoking it updates the authority and leaves the agent’s memory untouched.</p>
+    <h3>1 &nbsp; Replay the decision</h3><p>Select a step or press play. The top lens shows memory, the lower one shows the authority. A snapshot is stale when its own permission has advanced. A different resource or scope is a separate mismatch. Only an allowed action under denial violates the rule.</p>
+    <h3>2 &nbsp; Switch the order</h3><p>In Order race, Scout prepares the report, then Courier remembers permission. Compare exporting before and after revocation. Each event runs once. Dependencies require a previous attempt, even if the decision was to block it.</p>
+    <h3>3 &nbsp; Test the repair</h3><p>The proposed rule checks current authority for the exact agent, resource and scope. Safety and completion are separate. The utility check needs one safe order achieving all goals and no authorized action blocked in any order. Guaranteed means all orders are safe and achieve all goals.</p>
+    <h3>What the result covers</h3><p>The search counts every visited event prefix including the empty start. A counterexample is decisive even in a partial search. Safety verified means no allowed action lacked current permission in any valid order. Manual and imported replays are separate from search coverage. An incomplete search without a violation is inconclusive. No real actions run.</p>
+  </dialog>
+</body>
+</html>
